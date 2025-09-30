@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>CADASTRO</h2>
+        <form id="my-form" action="">
+            <div class="input-group">
+                <label for="nome">Nome</label>
+                <input type="text" placeholder="Digite o seu nome" id="nome" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" placeholder="Digite seu email" id="email" required>
+            </div>
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua Senha" required minlength="6">
+            </div>
+            <div class="input-group">
+                <label for="cpf">CPF</label>
+                <input type="CPF" id="CPF" placeholder="Digite seu CPF" required minlength="11">
+            </div>
+            <button type="submit">Cadastrar</button>
+            <p class="message">Cadastro realizado com sucesso!</p>
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('myForm');
+        const sucessMsg = document.getElementById('successMsg');
+
+        form.addEentListener("submit", function(e){
+            e.preventDefault();
+
+            const nome = document.getElementByd("nome").value.trim();
+            const email = document.getElemetByd("email").value.trim();
+            const senha = document.getElemetByd("senha").value.trim();
+            const CPF = document.getElementByd("CPF").value.trim();
+
+            if(nome === "" || email === "" || senha === "" || CPF === ""){
+                alert("Por favor preencha todos os campos!");
+                return
+            }
+
+            if(senha.lenght < 8){
+                alert("A senhan deve ter pelo menos 8 caracteres.");
+            }
+
+            if(CPF <=11){
+                alert("A senha deve ter pelo menos 11 caracteres.")
+            }
+           
+            successMsg.style.display = "block";
+            form.reset();
+        
+        });
+    </script>
+</body>
+</html>
